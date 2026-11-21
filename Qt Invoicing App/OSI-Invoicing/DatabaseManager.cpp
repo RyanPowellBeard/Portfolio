@@ -185,7 +185,7 @@ bool DatabaseManager::createTables() {
             "tax_id INTEGER PRIMARY KEY AUTOINCREMENT,"
             "tax_name TEXT NOT NULL,"
             "tax_rate INTEGER NOT NULL," // Stored as integer basis points or whole percentage
-            "tax_is_active INTERGER DEFAULT 1 NOT NULL CHECK (tax_is_active IN (0, 1))"
+            "tax_is_active INTEGER DEFAULT 1 NOT NULL CHECK (tax_is_active IN (0, 1))"
             ");"
             )) {
         qCritical() << "Failed to create Tax Table:" << query.lastError().text();
